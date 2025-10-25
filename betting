@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RYUJINO Yt — Free Sports Predictions</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Free-play sports predictions site by RYUJINO Yt. Predict results, earn points, climb the leaderboard. No money involved." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">RY</div>
+      <div>
+        <h1>RYUJINO Yt Predictions</h1>
+        <p class="tag">Free-to-play • Predict • Compete</p>
+      </div>
+    </div>
+    <nav>
+      <button id="btn-home" class="nav-btn">Home</button>
+      <button id="btn-predict" class="nav-btn">Predict</button>
+      <button id="btn-leaderboard" class="nav-btn">Leaderboard</button>
+      <button id="btn-about" class="nav-btn">About</button>
+      <div class="spacer"></div>
+      <div id="user-area"></div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Home -->
+    <section id="home" class="view">
+      <div class="hero">
+        <h2>Predict today’s matches — climb the leaderboard</h2>
+        <p>Play for fun, earn points and badges. No money, just skill and luck.</p>
+        <div class="cta-row">
+          <button id="cta-register" class="primary">Register Free</button>
+          <button id="cta-start" class="secondary">Start Predicting</button>
+        </div>
+      </div>
+
+      <div class="how">
+        <h3>How it works</h3>
+        <ol>
+          <li>Register a free account (name + username)</li>
+          <li>Pick match results and submit predictions</li>
+          <li>Earn points for correct predictions and reach the top of the leaderboard</li>
+        </ol>
+      </div>
+
+      <div class="sample">
+        <h3>Upcoming matches (sample)</h3>
+        <div id="matches-sample" class="card-list"></div>
+      </div>
+    </section>
+
+    <!-- Predict -->
+    <section id="predict" class="view hidden">
+      <h2>Make Predictions</h2>
+      <div id="matches" class="card-list"></div>
+      <div class="note">Predictions are stored locally in your browser (localStorage). For a real server, integrate an API backend.</div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="leaderboard" class="view hidden">
+      <h2>Leaderboard</h2>
+      <div id="leaderboard-list" class="card-list"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="view hidden">
+      <h2>About</h2>
+      <p>This is a free-to-play sports prediction platform created by <strong>RYUJINO Yt</strong>. It is intended for entertainment and community competition — no real money gambling.</p>
+      <h4>Features</h4>
+      <ul>
+        <li>Free registration and simple profile</li>
+        <li>Predict upcoming matches and earn points</li>
+        <li>Leaderboard and user profiles</li>
+      </ul>
+      <p class="muted">Want this connected to a real backend, user accounts, or social login? I can provide the full server-side code next.</p>
+    </section>
+
+    <!-- Registration modal -->
+    <div id="modal" class="modal hidden" role="dialog" aria-hidden="true">
+      <div class="modal-content">
+        <button id="modal-close" class="modal-close" title="Close">✕</button>
+        <h3>Create Account</h3>
+        <form id="register-form">
+          <label>
+            Display name
+            <input type="text" id="displayName" required placeholder="Your name (e.g., RYUJINO)"/>
+          </label>
+          <label>
+            Username
+            <input type="text" id="username" required placeholder="unique username"/>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary">Register</button>
+            <button type="button" id="modal-cancel" class="secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> RYUJINO Yt • Free-to-play predictions</p>
+    <small class="muted">Data stored locally. No money, safely for entertainment.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
